@@ -1,0 +1,31 @@
+# Networks Learning Labs
+
+Lab files, configs and code from the **Networks Learning** YouTube lessons and [networkslearning.com](https://networkslearning.com). Clone it, load the lab into Cisco Modeling Labs (CML), and follow along with the video.
+
+- 🌐 Website: https://networkslearning.com
+- ▶️ Free CCNA AI course playlist: https://youtube.com/playlist?list=PLfbnAkE0WQOw
+
+## What's inside
+
+| Folder | Lesson | Video | Article |
+|---|---|---|---|
+| [`ccna-ai/lesson-06-snmp`](ccna-ai/lesson-06-snmp) | CCNA 5.4: SNMP (Get, traps, v2c vs v3) | Coming soon | Coming soon |
+
+More labs are added as each lesson goes live.
+
+## How to use a lab
+
+1. In CML, choose **Import** and pick the lab's `.yaml` file.
+2. Start the lab and wait for every node to boot.
+3. Follow the lab's README, or the video, step by step.
+
+Every lab here has been run on a real CML lab before it was published. Versions used are listed in each lab's README.
+
+## Ground rules
+
+- Addresses come from documentation ranges (RFC 5737 / RFC 1918) and the passwords are lab-only. Use your own strong credentials on a real network.
+- Nothing here comes from a production network.
+
+## License
+
+Code and lab files: [MIT](LICENSE). Written guides: CC BY 4.0. A link back to networkslearning.com is appreciated.
