@@ -10,6 +10,7 @@ Lab files, configs and code from the **Networks Learning** YouTube lessons and [
 | Folder | Lesson | Video | Article |
 |---|---|---|---|
 | [`ccna-ai/lesson-06-snmp`](ccna-ai/lesson-06-snmp) | CCNA 5.4: SNMP (Get, traps, v2c vs v3) | Coming soon | Coming soon |
+| [`ccna-ai/lesson-08-ansible`](ccna-ai/lesson-08-ansible) | CCNA 5.5: Ansible (inventory, playbooks, ios_command, ios_config) | Coming soon | Coming soon |
 
 More labs are added as each lesson goes live.
 
