@@ -249,7 +249,7 @@ links:
   i2: i0
   label: automation-internet
 lab:
-  description: 'CCNA AI Lesson 8: Ansible (CCNA 5.5). Control node ''automation'' manages R1, R2, SW1-SW3 over SSH on 192.0.2.0/24.'
+  description: 'CCNA AI Lesson 7: Ansible (CCNA 5.5). Control node ''automation'' manages R1, R2, SW1-SW3 over SSH on 192.0.2.0/24.'
   notes: ''
-  title: CCNA AI L8 Ansible
+  title: CCNA AI L7 Ansible
   version: 0.3.0

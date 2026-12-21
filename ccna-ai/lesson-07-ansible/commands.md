@@ -1,4 +1,4 @@
-# Lesson 8 commands, in order
+# Lesson 7 commands, in order
 
 Run these on the automation node, in `~/ansible`.
 

@@ -1,6 +1,6 @@
-# CCNA AI Lesson 8: Ansible lab (CCNA 5.5)
+# CCNA AI Lesson 7: Ansible lab (CCNA 5.5)
 
-▶️ **Video:** [Ansible Explained for CCNA: Inventory, Playbooks, Real Lab](https://youtu.be/7smnx_MjYqU) (premieres 28 December 2026)
+▶️ **Video:** Ansible Explained for CCNA: Inventory, Playbooks, Real Lab (link coming soon)
 📖 **Article:** on [networkslearning.com](https://networkslearning.com) (link coming soon)
 🎓 **Full course playlist:** https://youtube.com/playlist?list=PLfbnAkE0WQOw
 
@@ -20,7 +20,7 @@ SW3 already has VLAN 30, so it reports `ok` while SW1 and SW2 report `changed`.
 
 | File | What it is |
 |---|---|
-| `ccna-ai-l8-ansible.yaml` | CML lab: R1, R2 (IOL-XE), SW1-SW3 (IOL-L2-XE), the automation node and mgmt-sw. Ansible and the files below are installed on first boot. |
+| `ccna-ai-l7-ansible.yaml` | CML lab: R1, R2 (IOL-XE), SW1-SW3 (IOL-L2-XE), the automation node and mgmt-sw. Ansible and the files below are installed on first boot. |
 | `ansible/inventory.yml` | The inventory: groups `routers` and `switches`, with each `ansible_host` |
 | `ansible/group_vars/all.yml` | Lab-only password, kept out of the inventory |
 | `ansible/ansible.cfg` | Points Ansible at the inventory and turns off host key checking (lab only) |
@@ -33,7 +33,7 @@ Tested on CML with ansible-core 2.16, cisco.ios 5.3.0 and ansible.netcommon 5.3.
 
 ## Steps
 
-1. Import `ccna-ai-l8-ansible.yaml` into CML and start it. The automation node needs the internet connector once, to install Ansible on first boot.
+1. Import `ccna-ai-l7-ansible.yaml` into CML and start it. The automation node needs the internet connector once, to install Ansible on first boot.
 2. Log in to the automation node as `netlab`, then `cd ~/ansible`.
 3. Follow [`commands.md`](commands.md).
 
