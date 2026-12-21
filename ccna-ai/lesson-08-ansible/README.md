@@ -1,6 +1,6 @@
 # CCNA AI Lesson 8: Ansible lab (CCNA 5.5)
 
-▶️ **Video:** Ansible for CCNA: inventory, playbooks and modules (link coming soon)
+▶️ **Video:** [Ansible Explained for CCNA: Inventory, Playbooks, Real Lab](https://youtu.be/7smnx_MjYqU) (premieres 28 December 2026)
 📖 **Article:** on [networkslearning.com](https://networkslearning.com) (link coming soon)
 🎓 **Full course playlist:** https://youtube.com/playlist?list=PLfbnAkE0WQOw
 
