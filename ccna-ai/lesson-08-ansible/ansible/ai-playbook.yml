@@ -1,0 +1,10 @@
+---
+- name: Add VLAN 30 to the access switches
+  hosts: switches
+  gather_facts: false
+
+  tasks:
+    - name: Create VLAN 30 named USERS
+      cisco.ios.ios_vlan_create:
+        vlan_id: 30
+        name: USERS
