@@ -1,6 +1,6 @@
-# Cisco Automation: Configure a Cisco router with Python (Netmiko)
+# Cisco Automation: Automate Cisco config with Python (Netmiko)
 
-▶️ **Video:** Configure a Cisco Router with Python (Netmiko Step by Step) (link coming soon)
+▶️ **Video:** Automate Cisco Config with Python (Netmiko Step by Step) (link coming soon)
 🎓 **All courses and videos:** https://youtube.com/playlist?list=PLfbnAkE0WQOw
 
 Configure a Cisco router with Python, one small step at a time. Set up a new interface, save the change, and replace an old NTP server with commands from a text file. Three runs go wrong on purpose, so you can see why they happen and how to fix them.
