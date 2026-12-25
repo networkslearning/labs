@@ -13,6 +13,7 @@ Lab files, configs and code from the **Networks Learning** YouTube lessons and [
 | [`ccna-ai/lesson-07-ansible`](ccna-ai/lesson-07-ansible) | CCNA 5.5: Ansible (inventory, playbooks, ios_command, ios_config) | [Watch](https://youtu.be/7smnx_MjYqU) | Coming soon |
 | [`cisco-automation/lesson-01-connect-netmiko`](cisco-automation/lesson-01-connect-netmiko) | Cisco Automation: connect to routers with Python and Netmiko | Coming soon | [Read](https://networkslearning.com/automation/python-netmiko/) |
 | [`cisco-automation/config-backup-netmiko`](cisco-automation/config-backup-netmiko) | Cisco Automation: backup all Cisco routers and switches with one Python script | Coming soon | Coming soon |
+| [`cisco-automation/configure-router-netmiko`](cisco-automation/configure-router-netmiko) | Cisco Automation: configure a Cisco router with Python and Netmiko | Coming soon | Coming soon |
 
 More labs are added as each lesson goes live.
 
