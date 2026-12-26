@@ -1,6 +1,6 @@
 # Cisco Automation: Get Cisco device data with Python and NAPALM
 
-▶️ **Video:** Stop Wasting Time on show Commands | Cisco + NAPALM Tutorial (link coming soon)
+▶️ **Video:** Get Cisco Device Data with Python & NAPALM (link coming soon)
 🎓 **All courses and videos:** https://youtube.com/playlist?list=PLfbnAkE0WQOw
 
 Read the hostname, serial number, uptime and interface state from a Cisco router and a Cisco switch, as organised data your script can use straight away. You first see why plain text is hard work for a script, then what a Python dictionary is, and then NAPALM does the reading. Two runs go wrong on purpose, so you can see why they happen and how to fix them.
