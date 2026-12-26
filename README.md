@@ -14,6 +14,7 @@ Lab files, configs and code from the **Networks Learning** YouTube lessons and [
 | [`cisco-automation/lesson-01-connect-netmiko`](cisco-automation/lesson-01-connect-netmiko) | Cisco Automation: connect to routers with Python and Netmiko | Coming soon | [Read](https://networkslearning.com/automation/python-netmiko/) |
 | [`cisco-automation/config-backup-netmiko`](cisco-automation/config-backup-netmiko) | Cisco Automation: backup all Cisco routers and switches with one Python script | Coming soon | Coming soon |
 | [`cisco-automation/configure-router-netmiko`](cisco-automation/configure-router-netmiko) | Cisco Automation: configure a Cisco router with Python and Netmiko | Coming soon | Coming soon |
+| [`cisco-automation/configure-devices-netmiko`](cisco-automation/configure-devices-netmiko) | Cisco Automation: configure multiple Cisco devices with one Python script | Coming soon | Coming soon |
 
 More labs are added as each lesson goes live.
 

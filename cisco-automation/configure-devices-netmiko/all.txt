@@ -1,0 +1,2 @@
+ntp source Ethernet0/0
+ntp sever 192.0.2.10

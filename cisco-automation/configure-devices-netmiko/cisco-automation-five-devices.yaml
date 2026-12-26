@@ -1,0 +1,434 @@
+annotations:
+- type: text
+  x1: -290
+  y1: -150
+  text_content: '192.0.2.11/24
+
+    Router, site A'
+  text_font: monospace
+  text_size: 12
+  text_unit: px
+  text_bold: false
+  text_italic: false
+  color: '#2A7FAF'
+  border_color: '#00000000'
+  border_style: solid
+  thickness: 0
+  rotation: 0
+  z_index: 1
+- type: text
+  x1: 225
+  y1: -150
+  text_content: '192.0.2.12/24
+
+    Router, site B'
+  text_font: monospace
+  text_size: 12
+  text_unit: px
+  text_bold: false
+  text_italic: false
+  color: '#2A7FAF'
+  border_color: '#00000000'
+  border_style: solid
+  thickness: 0
+  rotation: 0
+  z_index: 1
+- type: text
+  x1: -175
+  y1: 260
+  text_content: '192.0.2.21/24
+
+    Switch, site A'
+  text_font: monospace
+  text_size: 12
+  text_unit: px
+  text_bold: false
+  text_italic: false
+  color: '#2A7FAF'
+  border_color: '#00000000'
+  border_style: solid
+  thickness: 0
+  rotation: 0
+  z_index: 1
+- type: text
+  x1: 145
+  y1: 260
+  text_content: '192.0.2.22/24
+
+    Switch, site B'
+  text_font: monospace
+  text_size: 12
+  text_unit: px
+  text_bold: false
+  text_italic: false
+  color: '#2A7FAF'
+  border_color: '#00000000'
+  border_style: solid
+  thickness: 0
+  rotation: 0
+  z_index: 1
+- type: text
+  x1: 385
+  y1: 260
+  text_content: '192.0.2.23/24
+
+    Switch, site B'
+  text_font: monospace
+  text_size: 12
+  text_unit: px
+  text_bold: false
+  text_italic: false
+  color: '#2A7FAF'
+  border_color: '#00000000'
+  border_style: solid
+  thickness: 0
+  rotation: 0
+  z_index: 1
+- type: text
+  x1: -520
+  y1: 60
+  text_content: '192.0.2.10/24
+
+    Python scripts run here'
+  text_font: monospace
+  text_size: 12
+  text_unit: px
+  text_bold: false
+  text_italic: false
+  color: '#2A7FAF'
+  border_color: '#00000000'
+  border_style: solid
+  thickness: 0
+  rotation: 0
+  z_index: 1
+- type: text
+  x1: -700
+  y1: 60
+  text_content: Software downloads
+  text_font: monospace
+  text_size: 12
+  text_unit: px
+  text_bold: false
+  text_italic: false
+  color: '#2A7FAF'
+  border_color: '#00000000'
+  border_style: solid
+  thickness: 0
+  rotation: 0
+  z_index: 1
+- type: text
+  x1: 440
+  y1: -220
+  text_content: 'Lab-only logins
+
+    automation:       netlab / NetLab-2026
+
+    Routers/switches: cisco / cisco'
+  text_font: monospace
+  text_size: 12
+  text_unit: px
+  text_bold: false
+  text_italic: false
+  color: '#2A7FAF'
+  border_color: '#00000000'
+  border_style: solid
+  thickness: 0
+  rotation: 0
+  z_index: 1
+nodes:
+- id: n0
+  label: R1
+  x: -120
+  y: -200
+  node_definition: iol-xe
+  configuration:
+  - name: ios_config.txt
+    content: "hostname R1\nno ip domain lookup\nip domain name lab.local\nservice timestamps log datetime msec localtime show-timezone\nusername cisco privilege 15 secret cisco\ninterface Loopback0\n description Router ID\n ip address 10.255.0.1 255.255.255.255\ninterface Ethernet0/0\n description Management\n ip address 192.0.2.11 255.255.255.0\n no shutdown\ninterface Ethernet0/1\n description Link to R2 Ethernet0/1\n ip address 10.0.12.1 255.255.255.252\n ip ospf network point-to-point\n no shutdown\ninterface Ethernet0/2\n description Trunk to SW1 Ethernet0/1\n no ip address\n no shutdown\ninterface Ethernet0/2.10\n description Gateway for VLAN 10\n encapsulation dot1Q 10\n ip address 10.10.10.1 255.255.255.0\nrouter ospf 1\n router-id 10.255.0.1\n passive-interface Ethernet0/2.10\n network 10.255.0.1 0.0.0.0 area 0\n network 10.0.12.0 0.0.0.3 area 0\n network 10.10.10.0 0.0.0.255 area 0\ncrypto key generate rsa modulus 2048\nip ssh version 2\nline con 0\n exec-timeout 0 0\n privilege\
+      \ level 15\n logging synchronous\nline vty 0 4\n login local\n transport input ssh\n exec-timeout 30 0\nend"
+  interfaces:
+  - id: i0
+    label: Ethernet0/0
+    type: physical
+    slot: 0
+  - id: i1
+    label: Ethernet0/1
+    type: physical
+    slot: 1
+  - id: i2
+    label: Ethernet0/2
+    type: physical
+    slot: 2
+  - id: i3
+    label: Ethernet0/3
+    type: physical
+    slot: 3
+  tags: []
+- id: n1
+  label: R2
+  x: 200
+  y: -200
+  node_definition: iol-xe
+  configuration:
+  - name: ios_config.txt
+    content: "hostname R2\nno ip domain lookup\nip domain name lab.local\nservice timestamps log datetime msec localtime show-timezone\nusername cisco privilege 15 secret cisco\ninterface Loopback0\n description Router ID\n ip address 10.255.0.2 255.255.255.255\ninterface Ethernet0/0\n description Management\n ip address 192.0.2.12 255.255.255.0\n no shutdown\ninterface Ethernet0/1\n description Link to R1 Ethernet0/1\n ip address 10.0.12.2 255.255.255.252\n ip ospf network point-to-point\n no shutdown\ninterface Ethernet0/2\n description Trunk to SW2 Ethernet0/1\n no ip address\n no shutdown\ninterface Ethernet0/2.20\n description Gateway for VLAN 20\n encapsulation dot1Q 20\n ip address 10.20.20.1 255.255.255.0\nrouter ospf 1\n router-id 10.255.0.2\n passive-interface Ethernet0/2.20\n network 10.255.0.2 0.0.0.0 area 0\n network 10.0.12.0 0.0.0.3 area 0\n network 10.20.20.0 0.0.0.255 area 0\ncrypto key generate rsa modulus 2048\nip ssh version 2\nline con 0\n exec-timeout 0 0\n privilege\
+      \ level 15\n logging synchronous\nline vty 0 4\n login local\n transport input ssh\n exec-timeout 30 0\nend"
+  interfaces:
+  - id: i0
+    label: Ethernet0/0
+    type: physical
+    slot: 0
+  - id: i1
+    label: Ethernet0/1
+    type: physical
+    slot: 1
+  - id: i2
+    label: Ethernet0/2
+    type: physical
+    slot: 2
+  - id: i3
+    label: Ethernet0/3
+    type: physical
+    slot: 3
+  tags: []
+- id: n2
+  label: SW1
+  x: -120
+  y: 200
+  node_definition: ioll2-xe
+  configuration:
+  - name: ios_config.txt
+    content: "hostname SW1\nno ip domain lookup\nip domain name lab.local\nservice timestamps log datetime msec localtime show-timezone\nusername cisco privilege 15 secret cisco\nvtp mode transparent\nvlan 10\n name SITE-A-USERS\ninterface Ethernet0/0\n description Management\n no switchport\n ip address 192.0.2.21 255.255.255.0\n no shutdown\ninterface Ethernet0/1\n description Trunk to R1 Ethernet0/2\n switchport trunk encapsulation dot1q\n switchport trunk allowed vlan 10\n switchport mode trunk\n no shutdown\ninterface Ethernet0/3\n description Users in VLAN 10\n switchport mode access\n switchport access vlan 10\n no shutdown\ncrypto key generate rsa modulus 2048\nip ssh version 2\nline con 0\n exec-timeout 0 0\n privilege level 15\n logging synchronous\nline vty 0 4\n login local\n transport input ssh\n exec-timeout 30 0\nend"
+  interfaces:
+  - id: i0
+    label: Ethernet0/0
+    type: physical
+    slot: 0
+  - id: i1
+    label: Ethernet0/1
+    type: physical
+    slot: 1
+  - id: i2
+    label: Ethernet0/2
+    type: physical
+    slot: 2
+  - id: i3
+    label: Ethernet0/3
+    type: physical
+    slot: 3
+  tags: []
+- id: n3
+  label: SW2
+  x: 200
+  y: 200
+  node_definition: ioll2-xe
+  configuration:
+  - name: ios_config.txt
+    content: "hostname SW2\nno ip domain lookup\nip domain name lab.local\nservice timestamps log datetime msec localtime show-timezone\nusername cisco privilege 15 secret cisco\nvtp mode transparent\nvlan 20\n name SITE-B-USERS\ninterface Ethernet0/0\n description Management\n no switchport\n ip address 192.0.2.22 255.255.255.0\n no shutdown\ninterface Ethernet0/1\n description Trunk to R2 Ethernet0/2\n switchport trunk encapsulation dot1q\n switchport trunk allowed vlan 20\n switchport mode trunk\n no shutdown\ninterface Ethernet0/2\n description Trunk to SW3 Ethernet0/1\n switchport trunk encapsulation dot1q\n switchport trunk allowed vlan 20\n switchport mode trunk\n no shutdown\ninterface Ethernet0/3\n description Users in VLAN 20\n switchport mode access\n switchport access vlan 20\n no shutdown\ncrypto key generate rsa modulus 2048\nip ssh version 2\nline con 0\n exec-timeout 0 0\n privilege level 15\n logging synchronous\nline vty 0 4\n login local\n transport input ssh\n exec-timeout\
+      \ 30 0\nend"
+  interfaces:
+  - id: i0
+    label: Ethernet0/0
+    type: physical
+    slot: 0
+  - id: i1
+    label: Ethernet0/1
+    type: physical
+    slot: 1
+  - id: i2
+    label: Ethernet0/2
+    type: physical
+    slot: 2
+  - id: i3
+    label: Ethernet0/3
+    type: physical
+    slot: 3
+  tags: []
+- id: n4
+  label: SW3
+  x: 440
+  y: 200
+  node_definition: ioll2-xe
+  configuration:
+  - name: ios_config.txt
+    content: "hostname SW3\nno ip domain lookup\nip domain name lab.local\nservice timestamps log datetime msec localtime show-timezone\nusername cisco privilege 15 secret cisco\nvtp mode transparent\nvlan 20\n name SITE-B-USERS\ninterface Ethernet0/0\n description Management\n no switchport\n ip address 192.0.2.23 255.255.255.0\n no shutdown\ninterface Ethernet0/1\n description Trunk to SW2 Ethernet0/2\n switchport trunk encapsulation dot1q\n switchport trunk allowed vlan 20\n switchport mode trunk\n no shutdown\ninterface Ethernet0/3\n description Users in VLAN 20\n switchport mode access\n switchport access vlan 20\n no shutdown\ncrypto key generate rsa modulus 2048\nip ssh version 2\nline con 0\n exec-timeout 0 0\n privilege level 15\n logging synchronous\nline vty 0 4\n login local\n transport input ssh\n exec-timeout 30 0\nend"
+  interfaces:
+  - id: i0
+    label: Ethernet0/0
+    type: physical
+    slot: 0
+  - id: i1
+    label: Ethernet0/1
+    type: physical
+    slot: 1
+  - id: i2
+    label: Ethernet0/2
+    type: physical
+    slot: 2
+  - id: i3
+    label: Ethernet0/3
+    type: physical
+    slot: 3
+  tags: []
+- id: n5
+  label: automation
+  node_definition: ubuntu
+  x: -440
+  y: 0
+  configuration:
+  - name: user-data
+    content: "#cloud-config\nhostname: automation\nmanage_etc_hosts: true\nusers:\n- name: netlab\n  plain_text_passwd: NetLab-2026\n  lock_passwd: false\n  shell: /bin/bash\n  sudo: ALL=(ALL) NOPASSWD:ALL\n  groups: sudo\nssh_pwauth: true\npackage_update: true\npackages:\n- python3-venv\n- git\n- sshpass\n- chrony\nwrite_files:\n- path: /home/netlab/automation/all.txt\n  content: 'ntp source Ethernet0/0\n\n    ntp sever 192.0.2.10\n\n    '\n  owner: netlab:netlab\n  permissions: '0644'\n  defer: true\n- path: /home/netlab/automation/config_all.py\n  content: \"from getpass import getpass\\nfrom pathlib import Path\\n\\nfrom netmiko import ConnectHandler\\nfrom netmiko.exceptions import (\\n    NetmikoAuthenticationException,\\n    NetmikoTimeoutException,\\n)\\n\\n# The devices we want to configure\\ndevices = [\\n    {\\\"name\\\": \\\"R1\\\", \\\"host\\\": \\\"192.0.2.11\\\"},\\n    {\\\"name\\\": \\\"SW1\\\", \\\"host\\\": \\\"192.0.2.21\\\"},\\n    {\\\"name\\\": \\\"R2\\\", \\\"host\\\
+      \": \\\"192.0.2.12\\\"},\\n    {\\\"name\\\": \\\"SW2\\\", \\\"host\\\": \\\"192.0.2.22\\\"},\\n    {\\\"name\\\": \\\"SW3\\\", \\\"host\\\": \\\"192.0.2.23\\\"},\\n]\\n\\n# Read the commands from a file, one command per line\\ncommands = Path(\\\"all.txt\\\").read_text().splitlines()\\n\\n# Ask for the login once, and use it for every device\\nusername = input(\\\"Username: \\\")\\npassword = getpass(\\\"Password: \\\")\\n\\n# Keep a list of what worked, and what didn't\\nconfigured = []\\nfailed = []\\n\\n# Repeat these steps for every device\\nfor device in devices:\\n    name = device[\\\"name\\\"]\\n\\n    try:\\n        with ConnectHandler(\\n            device_type=\\\"\\\n    cisco_ios\\\",\\n            host=device[\\\"host\\\"],\\n            username=username,\\n            password=password,\\n        ) as connection:\\n            connection.enable()\\n            connection.send_config_set(commands)\\n    except NetmikoTimeoutException:\\n        print(f\\\"{name}: unreachable\\\
+      \")\\n        failed.append(name)\\n        continue\\n    except NetmikoAuthenticationException:\\n        print(f\\\"{name}: login failed\\\")\\n        failed.append(name)\\n        continue\\n\\n    print(f\\\"{name}: configured\\\")\\n    configured.append(name)\\n\\n# Finish with a short report\\nprint(f\\\"\\\\nConfigured {len(configured)} of {len(devices)}\\\")\\nif failed:\\n    print(\\\"Check these:\\\", \\\", \\\".join(failed))\\n\"\n  owner: netlab:netlab\n  permissions: '0644'\n  defer: true\n- path: /home/netlab/automation/config_checked.py\n  content: \"from getpass import getpass\\nfrom pathlib import Path\\n\\nfrom netmiko import ConnectHandler\\nfrom netmiko.exceptions import (\\n    ConfigInvalidException,\\n    NetmikoAuthenticationException,\\n    NetmikoTimeoutException,\\n)\\n\\n# The devices we want to configure\\ndevices = [\\n    {\\\"name\\\": \\\"R1\\\", \\\"host\\\": \\\"192.0.2.11\\\", \\\"site\\\": \\\"A\\\"},\\n    {\\\"name\\\": \\\"SW1\\\", \\\"host\\\
+      \": \\\"192.0.2.21\\\", \\\"site\\\": \\\"A\\\"},\\n    {\\\"name\\\": \\\"R2\\\", \\\"host\\\": \\\"192.0.2.12\\\", \\\"site\\\": \\\"B\\\"},\\n    {\\\"name\\\": \\\"SW2\\\", \\\"host\\\": \\\"192.0.2.22\\\", \\\"site\\\": \\\"B\\\"},\\n    {\\\"name\\\": \\\"SW3\\\", \\\"host\\\": \\\"192.0.2.23\\\", \\\"site\\\": \\\"B\\\"},\\n]\\n\\n# Read the commands for every device, and the commands for each site\\nall_commands = Path(\\\"all.txt\\\").read_text().splitlines()\\nsite_commands = {\\n    \\\"A\\\": Path(\\\"site_a.txt\\\").read_text().splitlines(),\\n    \\\"B\\\": Path(\\\"site_b.txt\\\").read_text().splitlines(),\\n}\\n\\n# How a rejected command looks on Cisco IOS XE\\nrejected = r\\\"% (Invalid|Incomplete|Ambiguous)\\\"\\\n    \\n\\n# Ask for the login once, and use it for every device\\nusername = input(\\\"Username: \\\")\\npassword = getpass(\\\"Password: \\\")\\n\\n# Keep a list of what worked, and what didn't\\nconfigured = []\\nfailed = []\\n\\n# Repeat these steps\
+      \ for every device\\nfor device in devices:\\n    name = device[\\\"name\\\"]\\n    commands = all_commands + site_commands[device[\\\"site\\\"]]\\n\\n    try:\\n        with ConnectHandler(\\n            device_type=\\\"cisco_ios\\\",\\n            host=device[\\\"host\\\"],\\n            username=username,\\n            password=password,\\n        ) as connection:\\n            connection.enable()\\n            connection.send_config_set(commands, error_pattern=rejected)\\n\\n            # Read the configuration back, and look for each command\\n            running = connection.send_command(\\\"show running-config\\\").splitlines()\\n            missing = [command for command in commands if command not in running]\\n\\n            # Save only when nothing is missing\\n            if not missing:\\n\\\n    \\                connection.save_config()\\n    except NetmikoTimeoutException:\\n        print(f\\\"{name}: unreachable\\\")\\n        failed.append(name)\\n        continue\\\
+      n    except NetmikoAuthenticationException:\\n        print(f\\\"{name}: login failed\\\")\\n        failed.append(name)\\n        continue\\n    # A rejected command means a mistake in our files, so stop here\\n    except ConfigInvalidException as error:\\n        print(f\\\"{name}: command rejected, stopping here\\\")\\n        print(error)\\n        failed.append(name)\\n        break\\n\\n    if missing:\\n        print(f\\\"{name}: not saved, missing: {', '.join(missing)}\\\")\\n        failed.append(name)\\n        continue\\n\\n    print(f\\\"{name}: checked and saved\\\")\\n    configured.append(name)\\n\\n# Finish with a short report\\nprint(f\\\"\\\\nConfigured {len(configured)} of {len(devices)}\\\")\\nif failed:\\n    print(\\\"Check these:\\\", \\\", \\\".join(failed))\\n\"\n  owner: netlab:netlab\n  permissions: '0644'\n  defer: true\n- path: /home/netlab/automation/config_sites.py\n  content: \"from getpass import getpass\\nfrom pathlib import Path\\n\\nfrom netmiko\
+      \ import ConnectHandler\\nfrom netmiko.exceptions import (\\n    ConfigInvalidException,\\n    NetmikoAuthenticationException,\\n    NetmikoTimeoutException,\\n)\\n\\n# The devices we want to configure\\ndevices = [\\n    {\\\"name\\\": \\\"R1\\\", \\\"host\\\": \\\"192.0.2.11\\\", \\\"site\\\": \\\"A\\\"},\\n    {\\\"name\\\": \\\"SW1\\\", \\\"host\\\": \\\"192.0.2.21\\\", \\\"site\\\": \\\"A\\\"},\\n    {\\\"name\\\": \\\"R2\\\", \\\"host\\\": \\\"192.0.2.12\\\", \\\"site\\\": \\\"B\\\"},\\n    {\\\"name\\\": \\\"SW2\\\", \\\"host\\\": \\\"192.0.2.22\\\", \\\"site\\\": \\\"B\\\"},\\n    {\\\"name\\\": \\\"SW3\\\", \\\"host\\\": \\\"192.0.2.23\\\", \\\"site\\\": \\\"B\\\"},\\n]\\n\\n# Read the commands for every device, and the commands for each site\\nall_commands = Path(\\\"all.txt\\\").read_text().splitlines()\\nsite_commands = {\\n    \\\"A\\\": Path(\\\"site_a.txt\\\").read_text().splitlines(),\\n    \\\"B\\\": Path(\\\"site_b.txt\\\").read_text().splitlines(),\\n}\\n\\n# How\
+      \ a rejected command looks on Cisco IOS XE\\nrejected = r\\\"% (Invalid|Incomplete|Ambiguous)\\\"\\\n    \\n\\n# Ask for the login once, and use it for every device\\nusername = input(\\\"Username: \\\")\\npassword = getpass(\\\"Password: \\\")\\n\\n# Keep a list of what worked, and what didn't\\nconfigured = []\\nfailed = []\\n\\n# Repeat these steps for every device\\nfor device in devices:\\n    name = device[\\\"name\\\"]\\n    commands = all_commands + site_commands[device[\\\"site\\\"]]\\n\\n    try:\\n        with ConnectHandler(\\n            device_type=\\\"cisco_ios\\\",\\n            host=device[\\\"host\\\"],\\n            username=username,\\n            password=password,\\n        ) as connection:\\n            connection.enable()\\n            connection.send_config_set(commands, error_pattern=rejected)\\n    except NetmikoTimeoutException:\\n        print(f\\\"{name}: unreachable\\\")\\n        failed.append(name)\\n        continue\\n    except NetmikoAuthenticationException:\\\
+      n        print(f\\\"{name}: login failed\\\")\\n        failed.append(name)\\n        continue\\n    # A rejected command means a mistake in our files, so stop\\\n    \\ here\\n    except ConfigInvalidException as error:\\n        print(f\\\"{name}: command rejected, stopping here\\\")\\n        print(error)\\n        failed.append(name)\\n        break\\n\\n    print(f\\\"{name}: configured\\\")\\n    configured.append(name)\\n\\n# Finish with a short report\\nprint(f\\\"\\\\nConfigured {len(configured)} of {len(devices)}\\\")\\nif failed:\\n    print(\\\"Check these:\\\", \\\", \\\".join(failed))\\n\"\n  owner: netlab:netlab\n  permissions: '0644'\n  defer: true\n- path: /home/netlab/automation/config_stop.py\n  content: \"from getpass import getpass\\nfrom pathlib import Path\\n\\nfrom netmiko import ConnectHandler\\nfrom netmiko.exceptions import (\\n    ConfigInvalidException,\\n    NetmikoAuthenticationException,\\n    NetmikoTimeoutException,\\n)\\n\\n# The devices we want to\
+      \ configure\\ndevices = [\\n    {\\\"name\\\": \\\"R1\\\", \\\"host\\\": \\\"192.0.2.11\\\"},\\n    {\\\"name\\\": \\\"SW1\\\", \\\"host\\\": \\\"192.0.2.21\\\"},\\n    {\\\"name\\\": \\\"R2\\\", \\\"host\\\": \\\"192.0.2.12\\\"},\\n    {\\\"name\\\": \\\"SW2\\\", \\\"host\\\": \\\"192.0.2.22\\\"},\\n    {\\\"name\\\": \\\"SW3\\\", \\\"host\\\": \\\"192.0.2.23\\\"},\\n]\\n\\n# Read the commands from a file, one command per line\\ncommands = Path(\\\"all.txt\\\").read_text().splitlines()\\n\\n# How a rejected command looks on Cisco IOS XE\\nrejected = r\\\"% (Invalid|Incomplete|Ambiguous)\\\"\\n\\n# Ask for the login once, and use it for every device\\nusername = input(\\\"Username: \\\")\\npassword = getpass(\\\"Password: \\\")\\n\\n# Keep a list of what worked, and what didn't\\nconfigured = []\\nfailed = []\\n\\n# Repeat these steps for every device\\n\\\n    for device in devices:\\n    name = device[\\\"name\\\"]\\n\\n    try:\\n        with ConnectHandler(\\n            device_type=\\\
+      \"cisco_ios\\\",\\n            host=device[\\\"host\\\"],\\n            username=username,\\n            password=password,\\n        ) as connection:\\n            connection.enable()\\n            connection.send_config_set(commands, error_pattern=rejected)\\n    except NetmikoTimeoutException:\\n        print(f\\\"{name}: unreachable\\\")\\n        failed.append(name)\\n        continue\\n    except NetmikoAuthenticationException:\\n        print(f\\\"{name}: login failed\\\")\\n        failed.append(name)\\n        continue\\n    # A rejected command means a mistake in our files, so stop here\\n    except ConfigInvalidException as error:\\n        print(f\\\"{name}: command rejected, stopping here\\\")\\n        print(error)\\n        failed.append(name)\\n        break\\n\\n    print(f\\\"{name}: configured\\\")\\n    configured.append(name)\\n\\n# Finish with a short report\\nprint(f\\\"\\\\nConfigured {len(configured)}\\\n    \\ of {len(devices)}\\\")\\nif failed:\\n    print(\\\
+      \"Check these:\\\", \\\", \\\".join(failed))\\n\"\n  owner: netlab:netlab\n  permissions: '0644'\n  defer: true\n- path: /home/netlab/automation/site_a.txt\n  content: 'clock timezone GMT 0 0\n\n    '\n  owner: netlab:netlab\n  permissions: '0644'\n  defer: true\n- path: /home/netlab/automation/site_b.txt\n  content: 'clock timezone CET 1\n\n    '\n  owner: netlab:netlab\n  permissions: '0644'\n  defer: true\n- path: /home/netlab/automation/tools/devices.py\n  content: \"\\\"\\\"\\\"The five lab devices, and the lines each one should end up with. Lab only.\\\"\\\"\\\"\\nSITES = {\\\"A\\\": \\\"clock timezone GMT 0 0\\\", \\\"B\\\": \\\"clock timezone CET 1 0\\\"}\\nDEVICES = {\\n    \\\"R1\\\": (\\\"192.0.2.11\\\", \\\"A\\\"),\\n    \\\"SW1\\\": (\\\"192.0.2.21\\\", \\\"A\\\"),\\n    \\\"R2\\\": (\\\"192.0.2.12\\\", \\\"B\\\"),\\n    \\\"SW2\\\": (\\\"192.0.2.22\\\", \\\"B\\\"),\\n    \\\"SW3\\\": (\\\"192.0.2.23\\\", \\\"B\\\"),\\n}\\n\\n\\ndef login(name):\\n    return {\\\"device_type\\\
+      \": \\\"cisco_ios\\\", \\\"host\\\": DEVICES[name][0],\\n            \\\"username\\\": \\\"cisco\\\", \\\"password\\\": \\\"cisco\\\"}\\n\\n\\ndef expected(name):\\n    return sorted([\\\"ntp source Ethernet0/0\\\", \\\"ntp server 192.0.2.10\\\", SITES[DEVICES[name][1]]])\\n\\n\\ndef time_lines(connection, config):\\n    \\\"\\\"\\\"Every NTP and time zone line in the running or startup configuration.\\\"\\\"\\\"\\n    reply = connection.send_command(f\\\"show {config} | include ^ntp|^clock\\\")\\n    return sorted(line.strip() for line in reply.splitlines()\\n                  if line.startswith((\\\"ntp \\\", \\\"clock \\\"\\\n    )))\\n\"\n  owner: netlab:netlab\n  permissions: '0644'\n  defer: true\n- path: /home/netlab/automation/tools/pass_check.py\n  content: \"\\\"\\\"\\\"Pass check: do all five devices have the right lines, and are they saved?\\\"\\\"\\\"\\nimport re\\nimport sys\\nfrom concurrent.futures import ThreadPoolExecutor\\nfrom pathlib import Path\\n\\nfrom netmiko\
+      \ import ConnectHandler\\n\\nfrom devices import DEVICES, expected, login, time_lines\\n\\nHOME = Path(__file__).resolve().parent.parent\\n# A password written as text in a script, instead of asked for with getpass.\\nTYPED_IN = re.compile(r\\\"\\\"\\\"password[\\\"']?\\\\s*[:=]\\\\s*f?[\\\"']\\\"\\\"\\\")\\n\\nfailures = 0\\n\\n\\ndef report(ok, text):\\n    global failures\\n    failures += not ok\\n    print(f\\\"{'PASS' if ok else 'FAIL'}  {text}\\\")\\n\\n\\ndef look(name):\\n    with ConnectHandler(**login(name)) as connection:\\n        connection.enable()\\n        return [time_lines(connection, config) for config in (\\\"running-config\\\", \\\"startup-config\\\")]\\n\\n\\nwith ThreadPoolExecutor() as pool:\\n    replies = list(pool.map(look, DEVICES))\\nfor name, (running, startup) in zip(DEVICES, replies):\\n    report(running\\\n    \\ == expected(name), f\\\"{name} has the NTP server and its own time zone\\\")\\n    report(startup == expected(name), f\\\"{name} has them\
+      \ saved\\\")\\nfor path in sorted(HOME.glob(\\\"*.py\\\")):\\n    report(not TYPED_IN.search(path.read_text()), f\\\"no password in {path.name}\\\")\\n\\nprint(\\\"\\\\nLab passed.\\\" if not failures else f\\\"\\\\n{failures} check(s) failed.\\\")\\nsys.exit(bool(failures))\\n\"\n  owner: netlab:netlab\n  permissions: '0644'\n  defer: true\n- path: /home/netlab/automation/tools/reset.sh\n  content: '#!/usr/bin/env bash\n\n    # Save the practice work, then put the five devices and ~/automation back to the starting point.\n\n    set -euo pipefail\n\n\n    lab=\"$HOME/automation\"\n\n    start=\"$HOME/.start\"\n\n    saved=\"$HOME/saved-runs/$(date +%Y-%m-%d_%H%M%S)\"\n\n\n    [ -d \"$start\" ] || { echo \"No starter files in $start, nothing changed.\"; exit 1; }\n\n\n    \"$lab/.venv/bin/python\" -B \"$start/tools/reset_devices.py\"\n\n\n    mkdir -p \"$saved\"\n\n    find \"$lab\" -mindepth 1 -maxdepth 1 ! -name .venv -exec cp -a {} \"$saved/\" \\;\n\n    echo \"Practice saved in\
+      \ $saved\"\n\n\n    find \"$lab\" -mindepth 1 -maxdepth 1 ! -name .venv -exec rm -rf {} +\n\n    cp -a \"$start/.\" \"$lab/\"\n\n\n    echo \"Starter files are back. Now run:\"\n\n    echo \"  cd ~/automation && source .venv/bin/activate && python tools/start_check.py\"\n\n    '\n  owner: netlab:netlab\n  permissions: '0755'\n  defer: true\n- path: /home/netlab/automation/tools/reset_devices.py\n  content: \"\\\"\\\"\\\"Put the five devices back to their starting point, and save them.\\\"\\\"\\\"\\nfrom concurrent.futures import ThreadPoolExecutor\\n\\nfrom netmiko import ConnectHandler\\n\\nfrom devices import DEVICES, login, time_lines\\n\\n\\ndef reset(name):\\n    with ConnectHandler(**login(name)) as connection:\\n        connection.enable()\\n        commands = [f\\\"no {line}\\\" for line in time_lines(connection, \\\"running-config\\\")]\\n        if name == \\\"R1\\\":\\n            # Left over from the router video, when this lab is reused\\n            commands += [\\\"\
+      default interface Ethernet0/3\\\", \\\"interface Ethernet0/3\\\", \\\"shutdown\\\"]\\n        if commands:\\n            connection.send_config_set(commands, error_pattern=r\\\"% (Invalid|Incomplete)\\\")\\n        connection.save_config()\\n    return f\\\"{name} is back at its starting point.\\\"\\n\\n\\nwith ThreadPoolExecutor() as pool:\\n    for message in pool.map(reset, DEVICES):\\n        print(message)\\n\"\n  owner: netlab:netlab\n  permissions: '0644'\n  defer: true\n- path: /home/netlab/automation/tools/start_check.py\n  content: \"\\\"\\\"\\\"Start check: is the lab clean and ready?\\\"\\\"\\\"\\nimport sys\\nfrom concurrent.futures import ThreadPoolExecutor\\nfrom pathlib import Path\\n\\nfrom netmiko import ConnectHandler\\n\\nfrom devices import DEVICES, login, time_lines\\n\\nHOME = Path(__file__).resolve().parent.parent\\nSTART = {\\n    \\\"all.txt\\\": \\\"ntp source Ethernet0/0\\\\nntp sever 192.0.2.10\\\\n\\\",\\n    \\\"site_a.txt\\\": \\\"clock timezone GMT\
+      \ 0 0\\\\n\\\",\\n    \\\"site_b.txt\\\": \\\"clock timezone CET 1\\\\n\\\",\\n}\\n\\nfailures = 0\\n\\n\\ndef report(ok, text):\\n    global failures\\n    failures += not ok\\n    print(f\\\"{'PASS' if ok else 'FAIL'}  {text}\\\")\\n\\n\\ndef look(name):\\n    try:\\n        with ConnectHandler(**login(name)) as connection:\\n            level = connection.send_command(\\\"show privilege\\\")\\n            return level, time_lines(connection, \\\"running-config\\\"), time_lines(connection, \\\"startup-config\\\")\\n    except Exception as error:\\n        return str(error).splitlines()[0], [\\\"?\\\"], [\\\"?\\\"]\\n\\n\\nwith ThreadPoolExecutor()\\\n    \\ as pool:\\n    replies = list(pool.map(look, DEVICES))\\nfor name, (level, running, startup) in zip(DEVICES, replies):\\n    report(level.strip().endswith(\\\"level is 15\\\"), f\\\"{name} accepts cisco at privilege level 15\\\")\\n    report(not running and not startup, f\\\"{name} has no NTP server and no time zone\\\")\\nfor\
+      \ name, text in START.items():\\n    report((HOME / name).read_text() == text, f\\\"{name} is at its starting point\\\")\\n\\nprint(\\\"\\\\nReady to start.\\\" if not failures else f\\\"\\\\n{failures} check(s) failed.\\\")\\nsys.exit(bool(failures))\\n\"\n  owner: netlab:netlab\n  permissions: '0644'\n  defer: true\n- path: /etc/chrony/conf.d/lab.conf\n  content: '# Give the lab the time, even with no internet\n\n    allow 192.0.2.0/24\n\n    local stratum 10\n\n    '\nruncmd:\n- echo \"PS1='\\\\u@\\\\h \\\\w % '\" >> /home/netlab/.bashrc\n- mkdir -p /home/netlab/automation\n- cp -a /home/netlab/automation /home/netlab/.start\n- python3 -m venv /home/netlab/automation/.venv\n- /home/netlab/automation/.venv/bin/pip install netmiko==4.8.0\n- chown -R netlab:netlab /home/netlab\n"
+  - name: network-config
+    content: "#network-config\nnetwork:\n  version: 2\n  ethernets:\n    ens2:\n      addresses: [192.0.2.10/24]\n    ens3:\n      dhcp4: true\n      optional: true\n"
+  interfaces:
+  - id: i0
+    label: ens2
+    type: physical
+    slot: 0
+  - id: i1
+    label: ens3
+    type: physical
+    slot: 1
+  tags: []
+- id: n6
+  label: mgmt-sw
+  node_definition: unmanaged_switch
+  x: 40
+  y: 0
+  interfaces:
+  - id: i0
+    label: port0
+    type: physical
+    slot: 0
+  - id: i1
+    label: port1
+    type: physical
+    slot: 1
+  - id: i2
+    label: port2
+    type: physical
+    slot: 2
+  - id: i3
+    label: port3
+    type: physical
+    slot: 3
+  - id: i4
+    label: port4
+    type: physical
+    slot: 4
+  - id: i5
+    label: port5
+    type: physical
+    slot: 5
+  - id: i6
+    label: port6
+    type: physical
+    slot: 6
+  - id: i7
+    label: port7
+    type: physical
+    slot: 7
+  tags: []
+- id: n7
+  label: internet
+  node_definition: external_connector
+  x: -640
+  y: 0
+  configuration:
+  - name: default
+    content: NAT
+  interfaces:
+  - id: i0
+    label: port
+    type: physical
+    slot: 0
+  tags: []
+links:
+- id: l0
+  n1: n0
+  i1: i0
+  n2: n6
+  i2: i0
+  label: R1-mgmt-sw
+- id: l1
+  n1: n1
+  i1: i0
+  n2: n6
+  i2: i1
+  label: R2-mgmt-sw
+- id: l2
+  n1: n2
+  i1: i0
+  n2: n6
+  i2: i2
+  label: SW1-mgmt-sw
+- id: l3
+  n1: n3
+  i1: i0
+  n2: n6
+  i2: i3
+  label: SW2-mgmt-sw
+- id: l4
+  n1: n4
+  i1: i0
+  n2: n6
+  i2: i4
+  label: SW3-mgmt-sw
+- id: l5
+  n1: n5
+  i1: i0
+  n2: n6
+  i2: i5
+  label: automation-mgmt-sw
+- id: l6
+  n1: n5
+  i1: i1
+  n2: n7
+  i2: i0
+  label: automation-internet
+- id: l7
+  n1: n0
+  i1: i1
+  n2: n1
+  i2: i1
+  label: R1-R2
+- id: l8
+  n1: n0
+  i1: i2
+  n2: n2
+  i2: i1
+  label: R1-SW1
+- id: l9
+  n1: n1
+  i1: i2
+  n2: n3
+  i2: i1
+  label: R2-SW2
+- id: l10
+  n1: n3
+  i1: i2
+  n2: n4
+  i2: i1
+  label: SW2-SW3
+lab:
+  title: Cisco Automation - Configure Devices
+  version: 0.3.0
+  notes: ''
+  description: Two small sites (R1 with SW1, R2 with SW2 and SW3) and an Ubuntu automation server on 192.0.2.0/24.
