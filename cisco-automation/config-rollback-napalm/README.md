@@ -1,6 +1,6 @@
 # Cisco Automation: Roll back Cisco config changes with Python and NAPALM
 
-▶️ **Video:** Stop Breaking Your Network: Rollback with Python & NAPALM (link coming soon)
+▶️ **Video:** Roll Back Cisco Config Changes with Python & NAPALM (link coming soon)
 🎓 **All courses and videos:** https://youtube.com/playlist?list=PLfbnAkE0WQOw
 
 Change a Cisco router with Python, see what will change before you commit, and undo it when something goes wrong. You break OSPF on purpose, roll it back with one short script, and then let a script check OSPF and roll back by itself. At the end you replace the whole configuration with a saved copy.
