@@ -1,0 +1,2 @@
+napalm==5.2.0
+netmiko==4.8.0
