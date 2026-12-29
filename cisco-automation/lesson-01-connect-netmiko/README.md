@@ -1,6 +1,6 @@
 # Cisco Automation Lesson 1: Connect to Cisco routers with Python and Netmiko
 
-▶️ **Video:** Connect to Cisco Routers with Python & Netmiko (Step by Step) (link coming soon)
+▶️ **Video:** [Connect to Cisco Routers with Python & Netmiko (Step by Step)](https://youtu.be/K6fZU0zehpE)
 📖 **Article:** [Python Netmiko: Connect to Cisco Routers](https://networkslearning.com/automation/python-netmiko/)
 🎓 **All courses and lessons:** https://youtube.com/playlist?list=PLfbnAkE0WQOw
 
