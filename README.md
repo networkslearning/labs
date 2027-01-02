@@ -12,7 +12,7 @@ Lab files, configs and code from the **Networks Learning** YouTube lessons and [
 | [`ccna-ai/lesson-06-snmp`](ccna-ai/lesson-06-snmp) | CCNA 5.4: SNMP (Get, traps, v2c vs v3) | Coming soon | Coming soon |
 | [`ccna-ai/lesson-07-ansible`](ccna-ai/lesson-07-ansible) | CCNA 5.5: Ansible (inventory, playbooks, ios_command, ios_config) | [Watch](https://youtu.be/7smnx_MjYqU) | Coming soon |
 | [`cisco-automation/lesson-01-connect-netmiko`](cisco-automation/lesson-01-connect-netmiko) | Cisco Automation: connect to routers with Python and Netmiko | [Watch](https://youtu.be/K6fZU0zehpE) | [Read](https://networkslearning.com/automation/python-netmiko/) |
-| [`cisco-automation/config-backup-netmiko`](cisco-automation/config-backup-netmiko) | Cisco Automation: backup all Cisco routers and switches with one Python script | Coming soon | Coming soon |
+| [`cisco-automation/config-backup-netmiko`](cisco-automation/config-backup-netmiko) | Cisco Automation: backup all Cisco routers and switches with one Python script | [Watch](https://youtu.be/4zmEFoAUeWk) | [Read](https://networkslearning.com/automation/backup-cisco-routers/) |
 | [`cisco-automation/configure-router-netmiko`](cisco-automation/configure-router-netmiko) | Cisco Automation: configure a Cisco router with Python and Netmiko | Coming soon | Coming soon |
 | [`cisco-automation/configure-devices-netmiko`](cisco-automation/configure-devices-netmiko) | Cisco Automation: configure multiple Cisco devices with one Python script | Coming soon | Coming soon |
 | [`cisco-automation/device-data-napalm`](cisco-automation/device-data-napalm) | Cisco Automation: get Cisco device data with Python and NAPALM | Coming soon | Coming soon |

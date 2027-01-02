@@ -1,6 +1,7 @@
 # Cisco Automation: Backup all Cisco routers with one Python script (Netmiko)
 
-▶️ **Video:** Backup All Cisco Routers with One Python Script (Netmiko) (link coming soon)
+▶️ **Video:** [Backup All Cisco Routers with One Python Script (Netmiko)](https://youtu.be/4zmEFoAUeWk)
+📖 **Article:** [Backup All Cisco Routers with One Python Script](https://networkslearning.com/automation/backup-cisco-routers/)
 🎓 **All courses and videos:** https://youtube.com/playlist?list=PLfbnAkE0WQOw
 
 Save the running configuration of five Cisco routers and switches with one Python script. Start with one router and one file, then add a list of devices and a loop. Next, make the script carry on when a device is down. Finally, make it check that each backup really holds a configuration before it saves it.
